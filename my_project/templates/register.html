@@ -1,0 +1,22 @@
+<form method="POST">
+    <label for="name">First name:</label>
+    <input type="text" name="name" required><br>
+
+    <label for="surname">Last name:</label>
+    <input type="text" name="surname" required><br>
+
+    <label for="email">Email:</label>
+    <input type="email" name="email" required><br>
+
+    <label for="password">Password:</label>
+    <input type="password" name="password" required><br>
+
+    <label for="birth_date">Date of Birth:</label>
+    <input type="date" name="birth_date"><br>
+
+    <button type="submit">Register</button>
+</form>
+
+{% if error %}
+    <p style="color:red;">{{ error }}</p>
+{% endif %}

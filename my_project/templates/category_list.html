@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Categories</h2>
+  <form method="post" class="row">
+    <input type="text" name="name" placeholder="New category name" required>
+    <button type="submit">Add</button>
+  </form>
+</div>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Name</th><th>Owner</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for c in categories %}
+        <tr>
+          <td>{{ c.id }}</td>
+          <td>{{ c.name }}</td>
+          <td>{{ 'You' if c.owner else 'Global' }}</td>
+          <td>
+            <a href="/category/{{ c.id }}">Edit</a>
+            {% if c.owner %}
+              &nbsp;|&nbsp; <a href="/category/{{ c.id }}/delete">Delete</a>
+            {% endif %}
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4">No categories yet</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

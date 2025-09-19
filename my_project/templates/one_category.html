@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Edit Category #{{ category.id }}</h2>
+  <form method="post" class="row">
+    <input type="text" name="name" value="{{ category.name }}" required>
+    <button type="submit">Save</button>
+  </form>
+</div>
+{% endblock %}
